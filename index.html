@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>l’étudiant – Rankings (mock)</title>
+  <style>
+    :root{
+      --red:#d81f2a;
+      --border:#d9d9d9;
+      --text:#1f1f1f;
+      --muted:#6b6b6b;
+      --bg:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color:var(--text);
+      background:#f5f5f5;
+    }
+
+    /* Mobile frame-ish */
+    .page{
+      max-width:420px;
+      margin:0 auto;
+      background:var(--bg);
+      min-height:100vh;
+      box-shadow: 0 0 0 1px #eee;
+    }
+
+    header{
+      background:var(--red);
+      color:#fff;
+      height:78px;
+      display:flex;
+      align-items:center;
+      padding:0 14px;
+      gap:12px;
+    }
+    .brand{
+      font-weight:800;
+      font-size:34px;
+      letter-spacing:-0.5px;
+      line-height:1;
+      flex:1;
+      user-select:none;
+    }
+    .iconbtn{
+      width:38px;height:38px;
+      display:grid;place-items:center;
+      border-radius:8px;
+      cursor:pointer;
+    }
+    .iconbtn:active{background:rgba(255,255,255,.12)}
+    svg{display:block}
+
+    .content{
+      padding:0 10px 20px;
+      background:var(--bg);
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      table-layout:fixed;
+      margin-top:10px;
+      border:1px solid var(--border);
+    }
+    thead th{
+      text-align:left;
+      font-weight:700;
+      font-size:14px;
+      padding:10px 10px;
+      border-bottom:1px solid var(--border);
+      background:#fff;
+    }
+    thead th:first-child{width:64px}
+    tbody td{
+      padding:14px 10px;
+      vertical-align:middle;
+      border-bottom:1px solid var(--border);
+      font-size:14px;
+      background:#fff;
+    }
+    tbody tr:last-child td{border-bottom:none}
+    .rank{
+      color:#222;
+      font-weight:600;
+      text-align:left;
+    }
+    .school{
+      color:#222;
+      padding-right:38px; /* room for chevron */
+      word-wrap:break-word;
+      overflow-wrap:anywhere;
+    }
+    .chev{
+      width:34px;
+      text-align:right;
+      position:relative;
+    }
+    .chev button{
+      position:absolute;
+      right:6px;
+      top:50%;
+      transform:translateY(-50%);
+      width:26px;height:26px;
+      border:0;
+      background:transparent;
+      border-radius:6px;
+      cursor:pointer;
+    }
+    .chev button:active{background:#efefef}
+
+    /* Optional expandable details (hidden by default) */
+    .details{
+      display:none;
+      padding:10px;
+      font-size:13px;
+      color:var(--muted);
+      background:#fafafa;
+      border-top:1px dashed #e3e3e3;
+    }
+    tr.expanded + tr.details-row .details{display:block}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">l’étudiant</div>
+
+      <div class="iconbtn" aria-label="Search">
+        <!-- magnifier -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <circle cx="11" cy="11" r="7" stroke="white" stroke-width="2"/>
+          <path d="M20 20l-3.5-3.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="iconbtn" aria-label="Menu">
+        <!-- hamburger -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </header>
+
+    <div class="content">
+      <table>
+        <thead>
+          <tr>
+            <th>Rang</th>
+            <th>écoles d’ingénieurs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="main-row">
+            <td class="rank">1</td>
+            <td class="school">Ecole polytechnique</td>
+            <td class="chev">
+              <button type="button" aria-label="Expand row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M7 10l5 5 5-5" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </td>
+          </tr>
+          <tr class="details-row"><td colspan="3"><div class="details">Details placeholder…</div></td></tr>
+
+          <tr class="main-row">
+            <td class="rank">2</td>
+            <td class="school">Telecom Paris</td>
+            <td class="chev">
+              <button type="button" aria-label="Expand row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M7 10l5 5 5-5" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </td>
+          </tr>
+          <tr class="details-row"><td colspan="3"><div class="details">Details placeholder…</div></td></tr>
+
+          <tr class="main-row">
+            <td class="rank">3</td>
+            <td class="school">Lebanese University</td>
+            <td class="chev">
+              <button type="button" aria-label="Expand row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M7 10l5 5 5-5" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </td>
+          </tr>
+          <tr class="details-row"><td colspan="3"><div class="details">Details placeholder…</div></td></tr>
+
+          <tr class="main-row">
+            <td class="rank">4</td>
+            <td class="school">CentraleSupélec</td>
+            <td class="chev">
+              <button type="button" aria-label="Expand row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M7 10l5 5 5-5" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </td>
+          </tr>
+          <tr class="details-row"><td colspan="3"><div class="details">Details placeholder…</div></td></tr>
+
+          <tr class="main-row">
+            <td class="rank">4</td>
+            <td class="school">Lebanese University Roumyeih</td>
+            <td class="chev">
+              <button type="button" aria-label="Expand row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M7 10l5 5 5-5" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </td>
+          </tr>
+          <tr class="details-row"><td colspan="3"><div class="details">Details placeholder…</div></td></tr>
+
+          <tr class="main-row">
+            <td class="rank">6</td>
+            <td class="school">ENSTA</td>
+            <td class="chev">
+              <button type="button" aria-label="Expand row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M7 10l5 5 5-5" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </td>
+          </tr>
+          <tr class="details-row"><td colspan="3"><div class="details">Details placeholder…</div></td></tr>
+
+          <tr class="main-row">
+            <td class="rank">7</td>
+            <td class="school">Mines Nancy</td>
+            <td class="chev">
+              <button type="button" aria-label="Expand row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M7 10l5 5 5-5" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </td>
+          </tr>
+          <tr class="details-row"><td colspan="3"><div class="details">Details placeholder…</div></td></tr>
+
+          <tr class="main-row">
+            <td class="rank">7</td>
+            <td class="school">Mines Paris</td>
+            <td class="chev">
+              <button type="button" aria-label="Expand row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M7 10l5 5 5-5" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </td>
+          </tr>
+          <tr class="details-row"><td colspan="3"><div class="details">Details placeholder…</div></td></tr>
+
+          <tr class="main-row">
+            <td class="rank">9</td>
+            <td class="school">École nationale des ponts et chaussées</td>
+            <td class="chev">
+              <button type="button" aria-label="Expand row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M7 10l5 5 5-5" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </td>
+          </tr>
+          <tr class="details-row"><td colspan="3"><div class="details">Details placeholder…</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // Toggle expand/collapse per row (optional)
+    document.querySelectorAll("tr.main-row .chev button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tr = btn.closest("tr");
+        tr.classList.toggle("expanded");
+      });
+    });
+  </script>
+</body>
+</html>
